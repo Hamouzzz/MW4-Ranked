@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carnet ranked MW4</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a1260;--card:#3d1f85;--ink:#fff;--mute:#cdbdf2;--acc:#ff8fd0;--win:#6ff0b4;--loss:#ff7b85;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Barlow,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 40px}
+main{max-width:560px;margin:auto;padding:0 14px}
+h1,h2{font-family:'Barlow Condensed',system-ui,sans-serif;font-style:italic;text-transform:uppercase;margin:10px 0}
+header{position:relative;display:flex;align-items:center;gap:12px;min-height:130px;margin:0 -14px 12px;padding:14px 100px 14px 14px;background:#4a23a3;overflow:hidden}
+header::after{content:"";position:absolute;top:0;bottom:0;right:22px;width:22px;background:#fff;box-shadow:0 0 0 4px var(--acc),-38px 0 0 0 #fff,-38px 0 0 4px var(--acc)}
+header img{width:72px;height:72px;object-fit:contain}
+h1{font-size:36px;line-height:1;margin:0}
+nav,.row{display:flex;gap:8px}
+.row>*,nav button{flex:1;min-width:0}
+button,select,input{font:inherit;padding:11px;border-radius:6px;border:1px solid #8c6fd6;background:var(--card);color:var(--ink);width:100%;margin:4px 0}
+nav button,#add{background:#fff;color:var(--bg);border-color:#fff}
+#add{background:#fff;color:var(--bg);border-color:#fff}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+:focus-visible{outline:3px solid var(--acc)}
+.box{background:var(--card);border-radius:8px;padding:12px;margin:10px 0}
+#pause{border:3px solid var(--acc);text-align:center}
+#serie{display:flex;gap:4px;height:28px}
+#serie i{flex:1;max-width:10%;border-radius:3px}
+.V{background:var(--win)}.D{background:var(--loss)}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:5px 2px;border-bottom:1px solid #6343b5}
+small{color:var(--mute)}
+a{color:var(--acc)}
+ul{padding-left:20px;margin:6px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><img src="logo.png" alt="Logo Gentle Mates" onerror="this.hidden=true"><h1>Carnet ranked MW4</h1></header>
+<nav>
+<button data-t="carnet">Carnet</button>
+<button data-t="regles">Règles</button>
+<button data-t="cartes">Cartes</button>
+</nav>
+
+<section id="carnet">
+<div id="pause" class="box" hidden>
+<h2>2 défaites d’affilée : pause</h2>
+<h1 id="chrono"></h1>
+<button id="skip">Passer la pause</button>
+</div>
+<div class="box">
+<div class="row"><button id="bV">Victoire</button><button id="bD">Défaite</button></div>
+<select id="mode" aria-label="Mode"></select>
+<select id="map" aria-label="Carte"></select>
+<div class="row">
+<input id="k" type="number" inputmode="numeric" min="0" placeholder="Kills">
+<input id="d" type="number" inputmode="numeric" min="0" placeholder="Morts">
+</div>
+<button id="add">Enregistrer la partie</button>
+<small id="msg" role="status"></small>
+</div>
+<h2>10 dernières parties</h2>
+<div id="serie"></div>
+<div id="stats"></div>
+<h2>Historique</h2>
+<div class="box" id="hist"></div>
+<div class="row"><button id="exp">Copier la sauvegarde</button><button id="imp">Restaurer</button></div>
+</section>
+
+<section id="regles" hidden>
+<div class="box">
+<h2>Confirmé pour MW4</h2>
+<ul>
+<li>Le classé complet arrive en saison 2. Aucune date officielle.</li>
+<li>Présaison classée : 4v4, Hardpoint, Recherche et Destruction, Hijack, tir allié activé.</li>
+</ul>
+<small>Source : <a href="https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes">notes de mise à jour officielles</a> (présaison). Saison 2 : annonce d’Infinity Ward du 11 novembre, <a href="https://unplayed.gg/blog/mw4-ranked-play">rapportée par Unplayed</a></small>
+</div>
+<div class="box">
+<h2>Règles de la CDL (ligue pro)</h2>
+<p><small>Version 1.0. Rien ne confirme que le classé les reprendra à l’identique.</small></p>
+<ul>
+<li>Hardpoint : 250 points, 5 minutes.</li>
+<li>Recherche et Destruction : 6 manches, 1 min 30 par manche.</li>
+<li>Armes interdites : mitrailleuses, fusils à pompe, fusils tactiques (marksman), lanceurs, snipers Astaroth .57 et Signal 50.</li>
+<li>Accessoires interdits : tous les Apex et lasers, Akimbo, certains silencieux, optiques et canons.</li>
+<li>Une partie des équipements, atouts, améliorations et séries d’éliminations est aussi interdite.</li>
+</ul>
+<small>Sources : <a href="https://callofdutyleague.com/en-us/competitive-settings">page officielle CDL</a> (liste complète) et <a href="https://neuralboost.gg/blog/modern-warfare-4-cdl-rules-maps-modes-and-banned-items">résumé NeuralBoost</a> du 19 novembre (site non officiel)</small>
+</div>
+<div class="box">
+<h2>Pas confirmé</h2>
+<ul>
+<li>Date de sortie (dont le 4 janvier).</li>
+<li>Divisions, points de classement, conditions d’accès.</li>
+<li>Cartes et interdictions du classé complet.</li>
+</ul>
+<small>Vérifié le 16 décembre 2026.</small>
+</div>
+</section>
+
+<section id="cartes" hidden>
+<p>Cartes de la CDL, version 1.0. Elles peuvent changer.</p>
+<div class="box"><table id="pool"></table></div>
+</section>
+<p><small>Page de fan non officielle, sans lien avec Gentle Mates.</small></p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const M={"Hardpoint":["Lithium","Lotus","Munition","Reactor U92","Rooftops","Sentry"],
+"Recherche et Destruction":["Coal","Lotus","Munition","Reactor U92","Rooftops","Silkworm"],
+"Hijack":["Lithium","Lotus","Munition"]};
+const KEY="mw4ranked";
+let S={games:[],until:0},res="";
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("msg").textContent="Sauvegarde impossible (navigation privée ?)"}};
+const opts=a=>a.map(x=>`<option>${x}</option>`).join("");
+$("mode").innerHTML=opts(Object.keys(M));
+$("mode").onchange=()=>$("map").innerHTML=opts(M[$("mode").value]);
+$("mode").onchange();
+
+function pick(r){res=r;$("bV").setAttribute("aria-pressed",r=="V");$("bD").setAttribute("aria-pressed",r=="D")}
+$("bV").onclick=()=>pick("V");
+$("bD").onclick=()=>pick("D");
+
+function table(title,field){
+  const g={};
+  S.games.forEach(x=>{const s=g[x[field]]||(g[x[field]]={n:0,v:0,k:0,d:0});s.n++;s.v+=x.r=="V";s.k+=x.k;s.d+=x.d});
+  const rows=Object.entries(g).map(([name,s])=>`<tr><td>${esc(name)}</td><td>${s.n}</td><td>${Math.round(100*s.v/s.n)} %</td><td>${(s.k/Math.max(s.d,1)).toFixed(2)}</td></tr>`).join("");
+  return `<h2>${title}</h2><div class="box"><table><tr><th></th><th>Parties</th><th>Vict.</th><th>K/D</th></tr>${rows}</table></div>`;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+
+function render(){
+  $("serie").innerHTML=S.games.slice(-10).map(x=>`<i class="${x.r=="V"?"V":"D"}" title="${x.r=="V"?"Victoire":"Défaite"}"></i>`).join("")||"<small>Enregistre ta première partie.</small>";
+  $("stats").innerHTML=table("Par mode","mode")+table("Par carte","map");
+  $("hist").innerHTML=S.games.map((x,i)=>`<div class="row"><span>${x.r=="V"?"Victoire":"Défaite"}, ${esc(x.map)}<br><small>${esc(x.mode)}, ${+x.k}/${+x.d}</small></span><button data-del="${i}" style="flex:0 0 auto;width:auto">Effacer</button></div>`).reverse().join("")||"<small>Vide.</small>";
+}
+
+$("add").onclick=()=>{
+  if(!res){$("msg").textContent="Choisis Victoire ou Défaite.";return}
+  S.games.push({r:res,mode:$("mode").value,map:$("map").value,k:+$("k").value||0,d:+$("d").value||0});
+  const two=S.games.slice(-2);
+  if(two.length==2&&two.every(x=>x.r=="D"))S.until=Date.now()+600000;
+  $("msg").textContent="Partie enregistrée.";
+  pick("");$("k").value=$("d").value="";
+  save();render();tick();
+};
+$("hist").onclick=e=>{
+  const i=e.target.dataset.del;
+  if(i!==undefined&&confirm("Effacer cette partie ?")){S.games.splice(+i,1);save();render()}
+};
+function tick(){
+  const s=Math.ceil((S.until-Date.now())/1000);
+  $("pause").hidden=s<=0;
+  if(s>0)$("chrono").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+}
+$("skip").onclick=()=>{S.until=0;save();tick()};
+
+$("exp").onclick=()=>navigator.clipboard.writeText(JSON.stringify(S.games)).then(()=>alert("Copiée. Colle-la dans Notes."),()=>alert("Copie impossible."));
+$("imp").onclick=()=>{
+  const t=prompt("Colle ta sauvegarde (elle remplacera les parties actuelles) :");
+  if(!t)return;
+  try{const a=JSON.parse(t);if(!Array.isArray(a)||!a.every(x=>x&&x.mode&&x.map))throw 0;S.games=a;save();render()}
+  catch(e){alert("Sauvegarde illisible.")}
+};
+
+$("pool").innerHTML="<tr><th>Carte</th><th>HP</th><th>R&D</th><th>Hijack</th></tr>"+
+  [...new Set(Object.values(M).flat())].sort().map(m=>`<tr><td>${m}</td>${Object.values(M).map(a=>`<td>${a.includes(m)?"oui":"<small>non</small>"}</td>`).join("")}</tr>`).join("");
+
+document.querySelector("nav").onclick=e=>{
+  const t=e.target.dataset.t;if(!t)return;
+  document.querySelectorAll("section").forEach(s=>s.hidden=s.id!=t);
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==t));
+};
+document.querySelector("nav button").click();
+render();tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
